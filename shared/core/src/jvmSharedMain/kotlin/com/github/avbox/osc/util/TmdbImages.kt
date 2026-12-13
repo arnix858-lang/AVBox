@@ -31,7 +31,12 @@ object TmdbImages {
     }
 
     fun configuredApiKey(): String = try {
-        KV.get(KVKeys.TMDB_API_KEY, "").trim().ifEmpty { KVKeys.TMDB_API_KEY_DEFAULT }
+        val stored = KV.get(KVKeys.TMDB_API_KEY, "").trim()
+        if (stored.isEmpty() || stored == "7507cde1025c02b8cf583894e7b30cc4") {
+            KVKeys.TMDB_API_KEY_DEFAULT
+        } else {
+            stored
+        }
     } catch (e: Exception) {
         AppLog.e("TmdbImages", e)
         ""
@@ -39,8 +44,14 @@ object TmdbImages {
 
     fun effectiveApiKey(): String = configuredApiKey().ifEmpty { KVKeys.TMDB_API_KEY_DEFAULT }
 
-    fun imageBaseUrl(configured: String): String =
-        configured.trim().trimEnd('/').ifEmpty { KVKeys.TMDB_IMAGE_BASE_DEFAULT }
+    fun imageBaseUrl(configured: String): String {
+        val value = configured.trim().trimEnd('/')
+        return if (value.isEmpty() || value == "https://images.tmdb.org/t/p") {
+            KVKeys.TMDB_IMAGE_BASE_DEFAULT
+        } else {
+            value
+        }
+    }
 
     fun imageUrl(configuredImageBase: String, posterPath: String, large: Boolean): String =
         imageBaseUrl(configuredImageBase) + "/" + (if (large) POSTER_SIZE_LARGE else POSTER_SIZE_SMALL) + posterPath
