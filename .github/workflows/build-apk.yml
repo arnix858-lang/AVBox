@@ -1,4 +1,5 @@
 name: Build AVBox APK
+# Rebuild after OTA signing secrets configuration
 
 on:
   workflow_dispatch:
