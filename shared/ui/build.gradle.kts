@@ -67,6 +67,7 @@ kotlin {
 android {
     namespace = "com.github.avbox.shared.ui"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
