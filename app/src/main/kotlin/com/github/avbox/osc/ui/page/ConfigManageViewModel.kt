@@ -66,8 +66,8 @@ class ConfigManageViewModel(
             enabled = TmdbImages.isEnabled(),
             posterStyle = TmdbPosterStyle.of(KV.get(KVKeys.TMDB_POSTER_STYLE, 0)),
             apiKey = TmdbImages.configuredApiKey(),
-            apiBase = KV.get(KVKeys.TMDB_API_BASE, ""),
-            imageBase = KV.get(KVKeys.TMDB_IMAGE_BASE, ""),
+            apiBase = TmdbApi.apiBaseUrl(KV.get(KVKeys.TMDB_API_BASE, "")),
+            imageBase = TmdbImages.imageBaseUrl(KV.get(KVKeys.TMDB_IMAGE_BASE, "")),
         ),
     )
     private val tmdbTesting = MutableStateFlow(TmdbTest.None)
