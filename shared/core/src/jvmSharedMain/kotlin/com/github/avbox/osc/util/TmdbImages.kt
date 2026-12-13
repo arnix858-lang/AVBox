@@ -31,7 +31,7 @@ object TmdbImages {
     }
 
     fun configuredApiKey(): String = try {
-        KV.get(KVKeys.TMDB_API_KEY, "").trim()
+        KV.get(KVKeys.TMDB_API_KEY, "").trim().ifEmpty { KVKeys.TMDB_API_KEY_DEFAULT }
     } catch (e: Exception) {
         AppLog.e("TmdbImages", e)
         ""
