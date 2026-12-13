@@ -658,7 +658,7 @@
     <string name="settings_update_subtitle">Check and install a new AVBox version</string>
     <string name="update_dialog_title">AVBox update</string>
     <string name="update_available">New version available: %1$s</string>
-    <string name="update_release_notes">What's new: %1$s</string>
+    <string name="update_release_notes">Release notes: %1$s</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_no_updates">You already have the latest version.</string>
     <string name="update_check_failed">Update check failed: %1$s</string>
