@@ -474,7 +474,7 @@
     <string name="tmdb_key_required">Сначала введите ключ API</string>
     <string name="config_pick_local">Выбрать локальный файл</string>
     <string name="config_field_name">Название</string>
-    <string name="config_field_url">URL</string>
+    <string name="config_field_url">Ссылка</string>
     <string name="live_follow_vod_source">Следовать за источником видео</string>
 
     <string name="settings_config_manage">Управление конфигурацией</string>
@@ -498,7 +498,7 @@
     <string name="settings_about">О приложении</string>
     <string name="settings_about_subtitle">Подробнее</string>
     <string name="settings_about_version">Версия v%1$s</string>
-    <string name="settings_about_disclaimer">This app only aggregates and displays content from the internet. It does not host, create, upload, store, or download any content, and accepts no donations, tips, or payments. It is provided for open-source learning purposes only; please uninstall it within 24 hours of installation.\n\nKeep the credits when redistributing\nhttps://github.com/CatVodTVOfficial/TVBoxOSC\nhttps://github.com/q215613905/TVBoxOS</string>
+    <string name="settings_about_disclaimer">Это приложение только собирает и отображает материалы из интернета. Оно не размещает, не создаёт, не загружает на серверы, не хранит и не скачивает материалы, а также не принимает пожертвования, чаевые или платежи. Проект предоставлен исключительно для изучения открытого исходного кода.\n\nПри распространении сохраняйте сведения об авторах\nhttps://github.com/CatVodTVOfficial/TVBoxOSC\nhttps://github.com/q215613905/TVBoxOS</string>
     <string name="settings_github">Открыть репозиторий GitHub</string>
     <string name="settings_github_subtitle">Открыть исходный код проекта</string>
     <string name="settings_app_tagline">Открытый видеоплеер</string>
@@ -581,7 +581,7 @@
     <string name="music_mode_single">Повторять одну</string>
     <string name="music_mode_list">Повторять всё</string>
     <string name="music_mode_order">По порядку</string>
-    <string name="live_source_auto_disabled">This source was auto-disabled. You can re-enable it in Config Management</string>
+    <string name="live_source_auto_disabled">Этот источник был отключён автоматически. Его можно снова включить в разделе «Управление конфигурацией»</string>
     <string name="toast_file_picker_unavailable">Не удаётся открыть выбор файлов</string>
     <string name="toast_folder_data_missing">Данные папки отсутствуют, невозможно открыть</string>
 
@@ -611,15 +611,15 @@
     <string name="toast_network_error">Ошибка сети</string>
     <string name="cast_device_offline">Устройство не в сети</string>
     <string name="toast_local_config_read_failed">Не удалось прочитать локальную конфигурацию</string>
-    <string name="toast_local_missing_files_hint">%1$d files in the same folder have not been copied. Select the folder containing this config</string>
+    <string name="toast_local_missing_files_hint">Не скопировано файлов из той же папки: %1$d. Выберите папку, в которой находится эта конфигурация</string>
     <string name="toast_local_source_imported">Импортирован локальный источник «%1$s»</string>
     <string name="toast_local_source_already_imported">Этот источник уже импортирован</string>
     <string name="toast_local_source_unsupported">Поддерживаются только локальные источники .py и .js</string>
-    <string name="toast_local_missing_files_all_files">%1$d files in the same folder have not been copied. Select the folder containing this config (with “All files access”, the original folder can be referenced directly)</string>
+    <string name="toast_local_missing_files_all_files">Не скопировано файлов из той же папки: %1$d. Выберите папку с конфигурацией (при разрешении «Доступ ко всем файлам» можно использовать исходную папку напрямую)</string>
     <string name="toast_storage_asked_by_spider">Запрошено модулем парсера</string>
-    <string name="toast_local_tree_denied">Folder access for this config was not granted, import cancelled (tap again to retry)</string>
-    <string name="toast_local_tree_forbidden">This config sits in a folder the system never allows granting (storage root / Download / Android). Move it into a folder you created (e.g. Phone storage/AVBox/) and import again.</string>
-    <string name="toast_local_refs_missing">%1$d referenced files in the same folder have not been copied, so this source may not work (re-import to fix)</string>
+    <string name="toast_local_tree_denied">Доступ к папке этой конфигурации не предоставлен, импорт отменён (нажмите ещё раз для повтора)</string>
+    <string name="toast_local_tree_forbidden">Конфигурация находится в папке, доступ к которой система не разрешает (корень памяти / Download / Android). Переместите её в созданную вами папку (например, Память телефона/AVBox/) и импортируйте снова.</string>
+    <string name="toast_local_refs_missing">Не скопировано связанных файлов из той же папки: %1$d. Источник может не работать (импортируйте его заново)</string>
     <string name="player_channel_mono">Моно</string>
     <string name="player_channel_stereo">Стерео</string>
     <string name="player_channel_count">Каналов: %1$d</string>
@@ -637,7 +637,7 @@
     <string name="osd_chip">Чип</string>
     <string name="osd_screen">Экран</string>
     <string name="osd_network_env">Сеть</string>
-    <string name="osd_memory">PSS</string>
+    <string name="osd_memory">Память (PSS)</string>
     <string name="osd_heap">Куча Java</string>
     <string name="osd_state_ready">Готово</string>
     <string name="osd_state_playing">Воспроизводится</string>
