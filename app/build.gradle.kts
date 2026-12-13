@@ -9,6 +9,7 @@ plugins {
 android {
     namespace = "com.github.avbox.osc"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = 1
     ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
