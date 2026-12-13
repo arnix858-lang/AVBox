@@ -80,6 +80,7 @@ data class SettingsPageActions(
     val setHistoryLimit: (Int) -> Unit,
     val setDohIndex: (Int) -> Unit,
     val clearCache: (onCleared: () -> Unit) -> Unit,
+    val checkUpdates: () -> Unit = {},
 )
 
 @Composable
@@ -244,6 +245,14 @@ fun SettingsPage(
 
             SettingsGroup(title = null) {
                 SettingsCard(SettingsCardPosition.FIRST) {
+                    SettingsRow(
+                        title = stringResource(Res.string.settings_update_check),
+                        subtitle = stringResource(Res.string.settings_update_subtitle),
+                        iconRes = Res.drawable.ic_settings_about,
+                        onClick = actions.checkUpdates,
+                    )
+                }
+                SettingsCard(SettingsCardPosition.MIDDLE) {
                     SettingsRow(
                         title = stringResource(Res.string.settings_about),
                         subtitle = stringResource(Res.string.settings_about_subtitle),
