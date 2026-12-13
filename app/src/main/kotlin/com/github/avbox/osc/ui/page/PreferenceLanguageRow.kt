@@ -81,6 +81,7 @@ private fun languageLabelRes(lang: AppLanguage): StringResource = when (lang) {
     AppLanguage.System -> Res.string.settings_language_system
     AppLanguage.SimplifiedChinese -> Res.string.settings_language_zh_hans
     AppLanguage.English -> Res.string.settings_language_en
+    AppLanguage.Russian -> Res.string.settings_language_ru
     AppLanguage.TraditionalTW -> Res.string.settings_language_zh_hant_tw
     AppLanguage.TraditionalHK -> Res.string.settings_language_zh_hant_hk
 }
