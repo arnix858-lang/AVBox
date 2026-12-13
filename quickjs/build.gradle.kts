@@ -29,7 +29,6 @@ kotlin {
 android {
     namespace = "com.whl.quickjs.android"
     compileSdk = libs.versions.compileSdk.get().toInt()
-    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
 
     buildFeatures {
         buildConfig = false
