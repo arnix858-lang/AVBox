@@ -8,6 +8,7 @@ enum class AppLanguage(val tag: String?) {
     System(null),
     SimplifiedChinese("zh-Hans"),
     English("en"),
+    Russian("ru"),
     TraditionalTW("zh-Hant-TW"),
     TraditionalHK("zh-Hant-HK"),
 }
@@ -28,6 +29,7 @@ object LanguageManager {
         AppLanguage.System,
         AppLanguage.SimplifiedChinese,
         AppLanguage.English,
+        AppLanguage.Russian,
         AppLanguage.TraditionalTW,
         AppLanguage.TraditionalHK,
     )
