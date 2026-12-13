@@ -141,9 +141,9 @@ object KVKeys {
     const val TMDB_ENABLE = "tmdb_enable"
     const val TMDB_POSTER_STYLE = "tmdb_poster_style"
     const val TMDB_API_KEY = "tmdb_api_key"
-    const val TMDB_API_KEY_DEFAULT = "7507cde1025c02b8cf583894e7b30cc4"
+    const val TMDB_API_KEY_DEFAULT = "de83af9bf3f4cf2d61cb8a9467045768"
     const val TMDB_API_BASE = "tmdb_api_base"
     const val TMDB_IMAGE_BASE = "tmdb_image_base"
-    const val TMDB_API_BASE_DEFAULT = "https://api.tmdb.org"
-    const val TMDB_IMAGE_BASE_DEFAULT = "https://images.tmdb.org/t/p"
+    const val TMDB_API_BASE_DEFAULT = "https://api.themoviedb.org"
+    const val TMDB_IMAGE_BASE_DEFAULT = "https://image.tmdb.org/t/p"
 }
