@@ -12,7 +12,7 @@ on:
       - '.github/workflows/**'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -48,6 +48,26 @@ jobs:
       - name: Configure Chaquopy build Python
         run: echo "CHAQUOPY_BUILD_PYTHON=$(which python)" >> "$GITHUB_ENV"
 
+      - name: Configure stable OTA signing key
+        env:
+          AVBOX_KEYSTORE_BASE64: ${{ secrets.AVBOX_KEYSTORE_BASE64 }}
+          AVBOX_STORE_PASSWORD: ${{ secrets.AVBOX_KEYSTORE_PASSWORD }}
+          AVBOX_KEY_ALIAS: ${{ secrets.AVBOX_KEY_ALIAS }}
+          AVBOX_KEY_PASSWORD: ${{ secrets.AVBOX_KEY_PASSWORD }}
+        run: |
+          if [ -z "$AVBOX_KEYSTORE_BASE64" ]; then
+            echo "OTA_SIGNING_READY=false" >> "$GITHUB_ENV"
+            echo "Stable signing secrets are not configured. APK artifact will build, but OTA publishing is skipped."
+          else
+            KEYSTORE="$RUNNER_TEMP/avbox-release.jks"
+            echo "$AVBOX_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+            echo "AVBOX_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
+            echo "AVBOX_STORE_PASSWORD=$AVBOX_STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "AVBOX_KEY_ALIAS=$AVBOX_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "AVBOX_KEY_PASSWORD=$AVBOX_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "OTA_SIGNING_READY=true" >> "$GITHUB_ENV"
+          fi
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -55,12 +75,25 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace -PavboxBuildNumber=${{ github.run_number }} -PavboxVersion=1.3.${{ github.run_number }}
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AVBox-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish OTA release
+        if: env.OTA_SIGNING_READY == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: avbox-${{ github.run_number }}
+          name: AVBox 1.3.${{ github.run_number }}
+          body: |
+            AVBox automatic update.
+            Russian interface and in-app OTA updater.
+            Version code is 1000 plus the GitHub Actions run number.
+          files: app/build/outputs/apk/debug/AVBox_debug.apk
+          make_latest: true
