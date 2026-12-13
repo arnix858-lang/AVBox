@@ -16,7 +16,7 @@ android {
         applicationId = "com.github.avbox.osc"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 44
+        versionCode = 1000 + providers.gradleProperty("avboxBuildNumber").getOrElse("0").toInt()
         versionName = providers.gradleProperty("avboxVersion").getOrElse("1.3.2")
         multiDexEnabled = true
         ndk {
@@ -44,6 +44,15 @@ android {
     }
 
     signingConfigs {
+        val otaKeyStorePath = System.getenv("AVBOX_KEYSTORE_PATH")
+        if (!otaKeyStorePath.isNullOrBlank()) {
+            create("ota") {
+                storeFile = rootProject.file(otaKeyStorePath)
+                storePassword = System.getenv("AVBOX_STORE_PASSWORD")
+                keyAlias = System.getenv("AVBOX_KEY_ALIAS")
+                keyPassword = System.getenv("AVBOX_KEY_PASSWORD")
+            }
+        }
         val storeFilePath = project.findProperty("RELEASE_STORE_FILE") as String? ?: ".key/app-release.jks"
         val storeFileResolved = rootProject.file(storeFilePath)
         if (storeFileResolved.exists()) {
@@ -59,6 +68,7 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
+            signingConfigs.findByName("ota")?.let { signingConfig = it }
         }
         release {
             isMinifyEnabled = true
