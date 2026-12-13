@@ -199,7 +199,7 @@
     <string name="player_picture_reset">Сбросить</string>
     <string name="player_picture_unavailable_tunnel">Включён туннельный режим: настройки изображения будут доступны после перезапуска воспроизведения без туннельного режима</string>
     <string name="player_picture_unavailable_hdr">Настройки изображения недоступны для HDR-источников</string>
-    <string name="player_picture_unavailable_decoder">The current decoder doesn\\'t support picture adjustment</string>
+    <string name="player_picture_unavailable_decoder">The current decoder не поддерживает настройку изображения</string>
 
     <string name="music_queue">Очередь</string>
     <string name="music_song_index">Трек %1$d</string>
@@ -656,4 +656,19 @@
     <string name="window_maximize">Развернуть</string>
     <string name="window_restore">Восстановить</string>
     <string name="window_close">Закрыть</string>
+    <string name="settings_update_check">Проверить обновления</string>
+    <string name="settings_update_subtitle">Проверить и установить новую версию AVBox</string>
+    <string name="update_dialog_title">Обновление AVBox</string>
+    <string name="update_available">Доступна новая версия: %1$s</string>
+    <string name="update_release_notes">Что нового: %1$s</string>
+    <string name="update_checking">Проверяем обновления…</string>
+    <string name="update_no_updates">У вас установлена последняя версия.</string>
+    <string name="update_check_failed">Не удалось проверить обновления: %1$s</string>
+    <string name="update_download_failed">Не удалось скачать обновление: %1$s</string>
+    <string name="update_downloaded">Обновление скачано. Нажмите «Установить».</string>
+    <string name="update_install_permission">Разрешите AVBox устанавливать неизвестные приложения, затем снова нажмите «Установить».</string>
+    <string name="update_download">Скачать обновление</string>
+    <string name="update_install">Установить</string>
+    <string name="update_later">Позже</string>
+    <string name="update_ok">ОК</string>
 </resources>
