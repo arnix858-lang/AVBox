@@ -654,4 +654,19 @@
     <string name="window_maximize">Maximize</string>
     <string name="window_restore">Restore</string>
     <string name="window_close">Close</string>
+    <string name="settings_update_check">Check for updates</string>
+    <string name="settings_update_subtitle">Check and install a new AVBox version</string>
+    <string name="update_dialog_title">AVBox update</string>
+    <string name="update_available">New version available: %1$s</string>
+    <string name="update_release_notes">What's new: %1$s</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_no_updates">You already have the latest version.</string>
+    <string name="update_check_failed">Update check failed: %1$s</string>
+    <string name="update_download_failed">Update download failed: %1$s</string>
+    <string name="update_downloaded">Update downloaded. Tap Install to continue.</string>
+    <string name="update_install_permission">Allow AVBox to install unknown apps, then tap Install again.</string>
+    <string name="update_download">Download update</string>
+    <string name="update_install">Install</string>
+    <string name="update_later">Later</string>
+    <string name="update_ok">OK</string>
 </resources>
