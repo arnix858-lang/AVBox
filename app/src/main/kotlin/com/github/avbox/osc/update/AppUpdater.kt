@@ -6,7 +6,6 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
-import com.github.avbox.osc.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -48,7 +47,14 @@ object AppUpdater {
             val buildNumber = tag.substringAfterLast('-').toLongOrNull()
                 ?: throw IOException("Некорректный тег обновления: $tag")
             val latestCode = VERSION_CODE_BASE + buildNumber
-            if (latestCode <= BuildConfig.VERSION_CODE.toLong()) return@withContext null
+            val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
+            val installedCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode
+            } else {
+                @Suppress("DEPRECATION")
+                packageInfo.versionCode.toLong()
+            }
+            if (latestCode <= installedCode) return@withContext null
 
             val assets = json.optJSONArray("assets") ?: throw IOException("В релизе нет APK")
             var apkUrl: String? = null
