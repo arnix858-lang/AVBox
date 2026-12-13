@@ -584,7 +584,14 @@ object TmdbApi {
         override suspend fun testApi(apiKey: String, apiBaseUrl: String): Boolean {
             val url = apiBaseUrl(apiBaseUrl) + "/" + API_PATH + "/" + CONFIGURATION_PATH
             return try {
-                Http.get(url, authInit(apiKey)).contains(IMAGES_FIELD)
+                val response = Http.getRaw(url, authInit(apiKey))
+                val body = String(response.body, Charsets.UTF_8)
+                val valid = response.code in HTTP_SUCCESS_MIN..HTTP_SUCCESS_MAX &&
+                    parseJsonObject(body)?.get("images")?.isJsonObject == true
+                if (!valid) {
+                    AppLog.i("echo-tmdb configuration test failed code=${response.code} body=${body.take(240)}")
+                }
+                valid
             } catch (e: SocketTimeoutException) {
                 AppLog.e("TmdbApi", e)
                 false
