@@ -161,8 +161,14 @@ object TmdbApi {
         return value.toHttpUrlOrNull() != null
     }
 
-    fun apiBaseUrl(configured: String): String =
-        normalizeBaseUrl(configured).ifEmpty { KVKeys.TMDB_API_BASE_DEFAULT }
+    fun apiBaseUrl(configured: String): String {
+        val value = normalizeBaseUrl(configured)
+        return if (value.isEmpty() || value == "https://api.tmdb.org") {
+            KVKeys.TMDB_API_BASE_DEFAULT
+        } else {
+            value
+        }
+    }
 
     fun isBearerKey(apiKey: String): Boolean = apiKey.startsWith(BEARER_KEY_PREFIX)
 
