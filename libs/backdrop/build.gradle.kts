@@ -32,6 +32,7 @@ kotlin {
 android {
     namespace = "com.kyant.backdrop"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
